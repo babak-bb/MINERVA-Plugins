@@ -26,7 +26,31 @@ A plugin accesses the map data through a proxy object. It can read elements and 
 
 ### An important note about versions
 
-Since version 18, MINERVA has had a completely new user interface, and the plugin API has changed as well. This is why there are two separate starter kits: one for versions below 18 and one for version 18 and above. Most of the plugins in this guide were written before version 18. In version 20 (February 2026), the old interface was dropped entirely, access to DrugBank was removed, and OpenTargets replaced ChEMBL. Before using a plugin, check the server's version (usually shown at the bottom of the page or in the Info menu) and test the plugin on that same server.
+Since version 18, MINERVA has had a completely new user interface, and the plugin API has changed as well. This is why there are separate starter kits: one for versions below 18, one for version 18 and above, and a newer one for version 22 and above. Most of the plugins in this guide were first written before version 18, but several official ones have since been updated (see [the section on version 21](#what-changed-in-version-21)). In version 20 (February 2026), the old interface was dropped entirely, access to DrugBank was removed, and OpenTargets replaced ChEMBL. Before using a plugin, check the server's version (usually shown at the bottom of the page or in the Info menu) and test the plugin on that same server.
+
+### What changed in version 21?
+
+[MINERVA 21.0.0](https://minerva.pages.uni.lu/release_notes/v21.0/21.0.0/) was released on 6 July 2026, and the last version 21 release is [21.0.7](https://minerva.pages.uni.lu/release_notes/v21.0/21.0.7/) (30 September 2026). These changes matter most for plugins:
+
+- **Plugins per project:** A plugin can now be made default or available for an individual project.
+- **More data for plugins:** The plugin API can now fetch all elements and all reactions, the logged-in user, and the MINERVA version.
+- **MCP server:** MINERVA now includes an MCP (Model Context Protocol) server.
+- **REST API:** There are new endpoints for generating a project's `config.json`, downloading a map with reaction IDs, and uploading and listing files. Fetching reactions is also faster.
+- **Removed:** The old admin interface and support for Java 11 are gone. Projects can no longer be annotated during upload; a separate annotation endpoint does this instead.
+
+The MINERVA team has also updated several official plugins. According to their changelogs and READMEs:
+
+| Plugin | Works on version 21? | Supported versions |
+| --- | --- | --- |
+| [GSEA](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/gsea) | Yes | 21 and 22 (support for versions below 21 was dropped in 2.0.0) |
+| [Stream export](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/streamexport) | Yes | 21 and 22 (support for versions below 21 was dropped in 3.0.0) |
+| [Exploration](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/exploration) | Yes | 18 to 22 (support for versions below 18 was dropped in 2.0.0) |
+| [Drug reactions](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/drug-reactions) | Yes | 18 to 22 (support for versions below 18 was dropped in 2.0.0) |
+| [Starter kit 18](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/starter-kit-18) | Yes | 18 and above; for version 22 and above, use [starter kit 22](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/starter-kit-22) |
+| [Disease variant associations](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/disease-associations) | Probably not | No update for the new interface found |
+| [Guide](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/guide) | Probably not | Last updated for version 16.0 |
+
+[Version 22](https://minerva.pages.uni.lu/release_notes/v22.0/22.0.0/) followed on 14 October 2026 and changed the plugin API again, so a plugin that works on version 21 should be tested again before it is used on version 22.
 
 *In this guide, the "MINERVA version" box under each plugin shows which version it suits. Where no source states this explicitly, the entry is marked "inferred".*
 
@@ -52,9 +76,9 @@ Since version 18, MINERVA has had a completely new user interface, and the plugi
 
 **When to use it:** For examining drug safety at the level of mechanism: "Through which pathway on the map might this adverse reaction occur?"
 
-**Plugin URL:** <https://minerva-dev.lcsb.uni.lu/plugins/drug-reactions/plugin.js>
+**Plugin URL:** <https://minerva-service.lcsb.uni.lu/plugins/drug-reactions/plugin.js>
 
-> **MINERVA version:** 12 to 17 (old user interface). It appears in the official plugin list of the version 17.1 manual. It was written with the old plugin API, so it probably will not load on version 18 or later.
+> **MINERVA version:** 18 to 22, for the current release (2.1.0). Support for versions below 18 was dropped in release 2.0.0. The older release is listed in the official manual for version 17.1.
 
 ### 3. Exploration
 
@@ -69,7 +93,7 @@ Since version 18, MINERVA has had a completely new user interface, and the plugi
 
 **Plugin URL:** <https://minerva-service.lcsb.uni.lu/plugins/exploration/plugin.js>
 
-> **MINERVA version:** 12 to 17 (old user interface). It appears in the official plugin list of the version 17.1 manual. It was written with the old plugin API, so it probably will not load on version 18 or later.
+> **MINERVA version:** 18 to 22, for the current release (2.1.0, October 2026). Support for versions below 18 was dropped in release 2.0.0 (April 2026). The older release is listed in the official manual for version 17.1.
 
 ### 4. GSEA (gene set enrichment analysis)
 
@@ -81,7 +105,7 @@ Since version 18, MINERVA has had a completely new user interface, and the plugi
 
 **Plugin URL:** <https://minerva-service.lcsb.uni.lu/plugins/gsea/plugin.js>
 
-> **MINERVA version:** 12 to 17 (old user interface). It appears in the official plugin list of the version 17.1 manual. It was written with the old plugin API, so it probably will not load on version 18 or later. Requirement: the map must have defined pathway areas.
+> **MINERVA version:** 21 and 22, for the current release (2.0.0, October 2026). On older versions, the plugin only shows a message that the version is not supported. The older release is listed in the official manual for version 17.1. Requirement: the map must have defined pathway areas.
 
 ### 5. Guide
 
@@ -125,11 +149,11 @@ Since version 18, MINERVA has had a completely new user interface, and the plugi
 
 ### 9. Starter kit 18 (for newer versions)
 
-**What it does:** Plays the same role as the starter kit above, but for the new MINERVA user interface. If you want to write a new plugin today, this is the one to start from.
+**What it does:** Plays the same role as the starter kit above, but for the new MINERVA user interface. If you want to write a new plugin for versions 18 to 21, this is the one to start from.
 
 **Repository:** <https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/starter-kit-18>
 
-> **MINERVA version:** Version 18 and above (according to the repository's own description). The old repository has been archived and moved to GitLab.com.
+> **MINERVA version:** Version 18 and above (according to the repository's own description). For version 22 and above, there is a newer [starter kit 22](https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/starter-kit-22). The old repository has been archived and moved to GitLab.com.
 
 ## Part 3. Built-in MINERVA tool
 
@@ -228,7 +252,11 @@ An important point: AirXplore and AirOmics do not read their data from the MINER
 
 **When to use it:** For building a small, question-driven subnetwork from a large map, for example before converting it to a Boolean model.
 
-> **MINERVA version:** Not found in the public documentation; version unknown.
+**Plugin URL:** <https://minerva-service.lcsb.uni.lu/plugins/streamexport/plugin.js>
+
+**Repository:** <https://gitlab.com/uniluxembourg/lcsb/BioCore/minerva/plugins/streamexport> (maintained by the MINERVA team)
+
+> **MINERVA version:** 21 and 22, for the current release (3.0.0, October 2026). Older versions show a message instead of loading the plugin.
 
 ## Part 6. Related tools (not plugins)
 
@@ -268,14 +296,14 @@ An important point: AirXplore and AirOmics do not read their data from the MINER
 | Plugin / tool | Main function | MINERVA version |
 | --- | --- | --- |
 | Disease variant associations | Disease-associated genes on the map | 12–17 |
-| Drug reactions | Adverse drug reactions on map targets | 12–17 |
-| Exploration | Exploring the neighborhood of a molecule | 12–17 |
-| GSEA | Pathway enrichment for an overlay | 12–17 |
+| Drug reactions | Adverse drug reactions on map targets | 18–22 |
+| Exploration | Exploring the neighborhood of a molecule | 18–22 |
+| GSEA | Pathway enrichment for an overlay | 21–22 |
 | Guide | Step-by-step guide | 12–17 |
 | Annotations linker | Custom links from annotations | Before 18 (inferred) |
 | Auto-login | Automatic user login | Before 18 (inferred) |
 | Starter kit | Template for writing a plugin | Below 18 |
-| Starter kit 18 | Template for writing a plugin | 18 and above |
+| Starter kit 18 | Template for writing a plugin | 18 and above (22+: starter kit 22) |
 | MolArt | Protein sequence and 3D structure | Built in; documented for 12–17 |
 | AirXplore | Regulators, phenotypes, perturbation | Before 18 (inferred) |
 | AirOmics | User omics data → phenotypes and regulators | Before 18 (inferred) |
@@ -284,7 +312,7 @@ An important point: AirXplore and AirOmics do not read their data from the MINER
 | UserAccount | Profile editing | Before 18 (inferred) |
 | Centrality | Topology measures | Before 18 (inferred) |
 | CandActBase plugin | Connecting the map to a compound database | Before 18 |
-| Stream export | Exporting an upstream/downstream subnetwork | Unknown |
+| Stream export | Exporting an upstream/downstream subnetwork | 21–22 |
 | automap | Automated map construction | Standalone tool |
 | MINERVA Net | Registry of servers and maps | Standalone service |
 | PathRover | External exploration and search through the API | API of versions 16 to 20.1 |
